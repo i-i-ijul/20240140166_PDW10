@@ -1,0 +1,497 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .wrap {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 520px;
+    overflow: hidden;
+  }
+
+  .card-header {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    padding: 2rem 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .card-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 30%;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-subtitle {
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    margin-top: 6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-body {
+    padding: 1.75rem 2rem 2rem;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .field {
+    margin-bottom: 1.25rem;
+  }
+
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 6px;
+  }
+
+  .field input[type="text"],
+  .field input[type="date"],
+  .field textarea,
+  .field select {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #fff;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .field input[type="text"]::placeholder,
+  .field textarea::placeholder {
+    color: rgba(255,255,255,0.25);
+  }
+
+  .field input[type="text"]:focus,
+  .field input[type="date"]:focus,
+  .field textarea:focus,
+  .field select:focus {
+    border-color: #818cf8;
+    background: rgba(129,140,248,0.1);
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 88px;
+  }
+
+  .field select option {
+    background: #1e1b4b;
+    color: #fff;
+  }
+
+  .field input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) opacity(0.5);
+    cursor: pointer;
+  }
+
+  .peminatan-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .radio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 1.25rem;
+  }
+
+  .radio-option {
+    position: relative;
+  }
+
+  .radio-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .radio-option label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    transition: all 0.2s;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .radio-option label .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.3);
+    flex-shrink: 0;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .radio-option input[type="radio"]:checked + label {
+    background: rgba(99,102,241,0.25);
+    border-color: #818cf8;
+    color: #c7d2fe;
+  }
+
+  .radio-option input[type="radio"]:checked + label .dot {
+    border-color: #818cf8;
+    background: #818cf8;
+    box-shadow: 0 0 0 3px rgba(129,140,248,0.25);
+  }
+
+  .divider {
+    height: 1px;
+    background: rgba(255,255,255,0.07);
+    margin: 0.25rem 0 1.25rem;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: none;
+    border-radius: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+  }
+
+  .btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-submit:active { transform: scale(0.98); }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .modal-overlay.show { display: flex; }
+
+  .modal {
+    background: #1e1b4b;
+    border: 1px solid rgba(129,140,248,0.4);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 380px;
+    animation: popIn 0.25s ease;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.92); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+
+  .modal-icon {
+    width: 36px; height: 36px;
+    background: rgba(99,102,241,0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: #818cf8;
+    font-size: 18px;
+  }
+
+  .modal-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #e0e7ff;
+  }
+
+  .modal-row {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 13.5px;
+  }
+
+  .modal-row:last-of-type { border-bottom: none; }
+
+  .modal-key {
+    color: rgba(255,255,255,0.4);
+    min-width: 90px;
+    font-weight: 500;
+  }
+
+  .modal-val {
+    color: #c7d2fe;
+    font-weight: 500;
+    word-break: break-word;
+  }
+
+  .modal-btn {
+    width: 100%;
+    margin-top: 1.25rem;
+    padding: 10px;
+    background: rgba(99,102,241,0.2);
+    border: 1px solid rgba(129,140,248,0.4);
+    border-radius: 10px;
+    color: #a5b4fc;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .modal-btn:hover { background: rgba(99,102,241,0.35); }
+
+  .error-msg {
+    display: none;
+    color: #fca5a5;
+    font-size: 12px;
+    margin-top: 6px;
+  }
+
+  .shake { animation: shake 0.35s ease; }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)}
+    25%{transform:translateX(-6px)}
+    75%{transform:translateX(6px)}
+  }
+</style>
+
+<div class="wrap">
+  <div class="card">
+    <div class="card-header">
+      <div class="badge">Praktikum 10 — JavaScript HTML DOM</div>
+      <div class="card-title">Pendaftaran Peminatan</div>
+      <div class="card-subtitle">Universitas Muhammadiyah Yogyakarta · Informatika</div>
+    </div>
+
+    <div class="card-body">
+      <div class="field-row">
+        <div class="field">
+          <label for="nama">Nama Lengkap</label>
+          <input type="text" id="nama" placeholder="Nama anda">
+          <div class="error-msg" id="err-nama">Nama wajib diisi</div>
+        </div>
+        <div class="field">
+          <label for="nim">NIM</label>
+          <input type="text" id="nim" placeholder="NIM anda">
+          <div class="error-msg" id="err-nim">NIM wajib diisi</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <span class="peminatan-label">Peminatan pada bidang</span>
+      <div class="radio-grid">
+        <div class="radio-option">
+          <input type="radio" name="peminatan" id="prog" value="Programming">
+          <label for="prog"><span class="dot"></span><i class="ti ti-code" aria-hidden="true"></i> Programming</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" name="peminatan" id="desain" value="Desain">
+          <label for="desain"><span class="dot"></span><i class="ti ti-palette" aria-hidden="true"></i> Desain</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" name="peminatan" id="jaringan" value="Jaringan">
+          <label for="jaringan"><span class="dot"></span><i class="ti ti-wifi" aria-hidden="true"></i> Jaringan</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" name="peminatan" id="data" value="Data">
+          <label for="data"><span class="dot"></span><i class="ti ti-chart-dots" aria-hidden="true"></i> Data</label>
+        </div>
+      </div>
+      <div class="error-msg" id="err-peminatan" style="margin-top:-12px;margin-bottom:12px;">Pilih peminatan terlebih dahulu</div>
+
+      <div class="divider"></div>
+
+      <div class="field">
+        <label for="alamat">Alamat</label>
+        <textarea id="alamat" placeholder="Tulis alamat lengkap anda di sini..."></textarea>
+        <div class="error-msg" id="err-alamat">Alamat wajib diisi</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="angkatan">Pilih Angkatan</label>
+          <select id="angkatan">
+            <option value="">-- Angkatan --</option>
+            <option value="2021">2021</option>
+            <option value="2022">2022</option>
+            <option value="2023">2023</option>
+            <option value="2024">2024</option>
+            <option value="2025">2025</option>
+          </select>
+          <div class="error-msg" id="err-angkatan">Pilih angkatan</div>
+        </div>
+        <div class="field">
+          <label for="tanggal">Tanggal Pendaftaran</label>
+          <input type="date" id="tanggal">
+          <div class="error-msg" id="err-tanggal">Pilih tanggal</div>
+        </div>
+      </div>
+
+      <button class="btn-submit" onclick="kirimData()">
+        <i class="ti ti-send" aria-hidden="true"></i> Kirim Data
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-icon"><i class="ti ti-clipboard-check"></i></div>
+      <div class="modal-title">Data Berhasil Dikirim</div>
+    </div>
+    <div id="modal-body"></div>
+    <button class="modal-btn" onclick="document.getElementById('modal').classList.remove('show')">
+      <i class="ti ti-check" aria-hidden="true"></i> OK, Tutup
+    </button>
+  </div>
+</div>
+
+<script>
+function kirimData() {
+  var nama = document.getElementById('nama').value.trim();
+  var nim = document.getElementById('nim').value.trim();
+  var peminatan = document.querySelector('input[name="peminatan"]:checked');
+  var alamat = document.getElementById('alamat').value.trim();
+  var angkatan = document.getElementById('angkatan').value;
+  var tanggal = document.getElementById('tanggal').value;
+
+  var valid = true;
+
+  function showErr(id, show) {
+    var el = document.getElementById(id);
+    el.style.display = show ? 'block' : 'none';
+  }
+
+  showErr('err-nama', !nama);
+  showErr('err-nim', !nim);
+  showErr('err-peminatan', !peminatan);
+  showErr('err-alamat', !alamat);
+  showErr('err-angkatan', !angkatan);
+  showErr('err-tanggal', !tanggal);
+
+  if (!nama || !nim || !peminatan || !alamat || !angkatan || !tanggal) {
+    var btn = document.querySelector('.btn-submit');
+    btn.classList.remove('shake');
+    void btn.offsetWidth;
+    btn.classList.add('shake');
+    return;
+  }
+
+  var peminatanVal = peminatan.value;
+  var rows = [
+    ['Nama', nama],
+    ['NIM', nim],
+    ['Peminatan', peminatanVal],
+    ['Alamat', alamat],
+    ['Angkatan', angkatan],
+    ['Tanggal', tanggal]
+  ];
+
+  var html = rows.map(function(r) {
+    return '<div class="modal-row"><span class="modal-key">' + r[0] + '</span><span class="modal-val">' + r[1] + '</span></div>';
+  }).join('');
+
+  document.getElementById('modal-body').innerHTML = html;
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) {
+    document.getElementById('modal').classList.remove('show');
+  }
+}
+</script>
